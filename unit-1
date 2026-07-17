@@ -1,0 +1,142 @@
+#1.create the following array and perform different numpy operations on it . [[1,2,3,4,5],[6,7,8,9,10]]
+#a.find size,shape,ndim,data type, no.of bytes, no.of bytes for each element and flag information.
+import numpy as np
+arr=np.array([[1,2,3,4,5],[6,7,8,9,10]])
+arr
+print("array:", arr)
+print("size of array:", arr.size)
+print("shape of array:", arr.shape)
+print("dimensions of array:", arr.ndim)
+print("datatype of array:",arr.dtype)
+print("number of bytes:",arr.nbytes)
+print("no.of bytes for each element:", arr.itemsize)
+print("flag information:", arr.flags)
+ output:array: [[ 1  2  3  4  5]
+ [ 6  7  8  9 10]]
+size of array: 10
+shape of array: (2, 5)
+dimensions of array: 2
+datatype of array: int64
+number of bytes: 80
+no.of bytes for each element: 8
+flag information:   C_CONTIGUOUS : True
+  F_CONTIGUOUS : False
+  OWNDATA : True
+  WRITEABLE : True
+  ALIGNED : True
+  WRITEBACKIFCOPY : False
+
+#1b.write a function used to find number of bytes req to move from one row to another row and one column to another column and total no.of bytes.
+def array_info(a):
+    print("No. of bytes required to move from one row to another row :", a.strides[0])
+    print("No. of bytes required to move from one column to another column :", a.strides[1])
+    print("Total no. of bytes :", a.nbytes)
+
+array_info(arr)
+
+
+  #1c.create the following array[[4,4,4,4],[4,4,4,4]].
+arr=np.full((2,4),4)
+arr
+print("array:", arr)
+ output:array: [[4 4 4 4]
+ [4 4 4 4]]
+
+
+#1d.save the numpy array into a file and load the numpy array from file
+np.save("numpyarray.npy", arr)
+loaded=np.load("numpyarray.npy")
+print("loaded:", loaded)
+  output:loaded: [[4 4 4 4]
+ [4 4 4 4]]
+
+
+ #1e.create a numpy array with some missing values and fill the missing values using different numpy functions.
+arr=np.array([10,np.nan,60,50,np.nan,100])
+print("origina array:", arr)
+fill=np.nan_to_num(arr, nan=0)
+print("new array:", fill)
+ output:origina array: [ 10.  nan  60.  50.  nan 100.]
+new array: [ 10.   0.  60.  50.   0. 100.]
+
+
+#2.perform slicing on numoy arrays.so,create a 4*4 2d array.
+#2a.select the 1st and 3rd rows using fancy indexing.
+arr=np.array([[1,2,3,4],
+            [5,6,7,8],
+             [9,10,11,12],
+             [13,14,15,16]])
+print("array:",arr)
+rows=arr[[0,2]]
+print("result:", rows)
+  output:array: [[ 1  2  3  4]
+ [ 5  6  7  8]
+ [ 9 10 11 12]
+ [13 14 15 16]]
+result: [[ 1  2  3  4]
+ [ 9 10 11 12]]
+
+
+
+#2b.select the rows in the order 4th,2nd,1st.
+rows=arr[[3,1,0]]
+print("result:",rows)
+ output:result: [[13 14 15 16]
+ [ 5  6  7  8]
+ [ 1  2  3  4]]
+
+
+#2c.select only the 2nd and 4th columns using fancy indexing.
+col=arr[:,[1,3]]
+print("result:",col)
+  output:result: [[ 2  4]
+ [ 6  8]
+ [10 12]
+ [14 16]]
+
+
+ #2d.display the columns in the order 3rd, 1st,4th, 2nd.
+col=arr[:,[2,0,3,1]]
+print("result:",col)
+   output:result: [[ 3  1  4  2]
+ [ 7  5  8  6]
+ [11  9 12 10]
+ [15 13 16 14]]
+
+
+ #2e.using fancy indexing , select the elements 10,60,110 and 160.
+ele=arr[[0,1,2,3],[0,1,2,3]]
+print("result:",ele)
+  ouput:result: [ 1  6 11 16]
+
+
+  #2f.	Select the 2nd and 4th rows, but display only the 1st and 3rd columns.
+result2=arr2[[1,3],:][:,[0,2]]
+print(result2)
+
+#2g.	Select the 3rd, 1st, and 4th rows, and arrange the columns in the order 4th, 2nd, 1st.
+result=arr2[[2,0,3],:][:,[3,1,0]]
+print(result)
+
+
+ #2h.	Using fancy indexing, produce the following array:
+result=arr2[[3,1,0],:][:,[3,1]]
+print(result)
+
+
+#2i.	Using fancy indexing, extract both the main diagonal and the anti-diagonal as separate arrays.
+main_diagonal = arr2[[0, 1, 2, 3], [0, 1, 2, 3]]
+anti_diagonal = arr2[[0, 1, 2, 3], [3, 2, 1, 0]]
+print("\nMain Diagonal:")
+print(main_diagonal)
+print("\nAnti-Diagonal:")
+print(anti_diagonal)
+
+
+#2j
+# Using only fancy indexing
+result = arr2[[3, 1, 0]][:, [2, 0, 3]]
+print("\nRequired Array:")
+print(result)
+
+ 
